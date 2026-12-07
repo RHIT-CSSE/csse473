@@ -5,28 +5,9 @@ Assignment Problem and Knapsack Problem.
 Practice generating combinatorial objects. 
 
 Author: Ian Ludden
-Date: 2025-03-06
+Date: 2025-03-06, updates 2026-12-06 by Nate Chenette
 Course: CSSE/MA 473
 """
-
-def generate_all_permutations(n):
-    """
-    Generate all permutations of n elements 0, 1, ..., n-1. 
-    
-    Args: 
-        n (int): Number of elements to permute. 
-        
-    Returns: 
-        list: List of all permutations of n elements, 
-        each represented by a list. 
-    """
-    # TODO 1: Implement this function. 
-    # You can use the simple recursive strategy 
-    # discussed in class, or if you're feeling adventurous, 
-    # you can implement the Johnson-Trotter algorithm 
-    # described in Levitin Section 4.3.
-    return [[i for i in range(n)]]
-
 
 def generate_all_subsets(n):
     """
@@ -39,30 +20,12 @@ def generate_all_subsets(n):
         list: List of all subsets of n elements, 
         each represented by a Python set object. 
     """
-    # TODO 3: Implement this function.
+    # TODO 1: Implement this function.
     # You can use the simple recursive strategy
     # discussed in class, or if you're feeling adventurous,
     # you can implement the binary reflexive Gray code algorithm
     # described in Levitin Section 4.3. 
     return [set([i for i in range(n)])]
-
-
-def solve_assignment(C):
-    """
-    Solves the assignment problem using exhaustive search.
-
-    Args:
-        C (list): Cost matrix, where C[i][j] is the cost of
-        assigning worker 0 <= i <= n-1 to task 0 <= j <= n-1.
-
-    Returns:
-        tuple: Tuple (cost, assignment), where 
-        cost is the minimum possible cost and 
-        assignment is a list of length n, 
-        where assignment[i] is the task assigned to worker i.
-    """
-    # TODO 2: Implement this function. Use generate_all_permutations. 
-    return (0, [0])
 
 
 def solve_knapsack(weights, values, W):
@@ -79,8 +42,43 @@ def solve_knapsack(weights, values, W):
         value that can be obtained and items is the subset of items
         that achieves this maximum value. 
     """
-    # TODO 4: Implement this function. Use generate_all_subsets. 
+    # TODO 2: Implement this function. Use generate_all_subsets. 
     return (0, set(0))
+    
+def generate_all_permutations(n):
+    """
+    Generate all permutations of n elements 0, 1, ..., n-1. 
+    
+    Args: 
+        n (int): Number of elements to permute. 
+        
+    Returns: 
+        list: List of all permutations of n elements, 
+        each represented by a list. 
+    """
+    # TODO 3: Implement this function. 
+    # You can use the simple recursive strategy 
+    # discussed in class, or if you're feeling adventurous, 
+    # you can implement the Johnson-Trotter algorithm 
+    # described in Levitin Section 4.3.
+    return [[i for i in range(n)]]
+
+def solve_assignment(C):
+    """
+    Solves the assignment problem using exhaustive search.
+
+    Args:
+        C (list): Cost matrix, where C[i][j] is the cost of
+        assigning worker 0 <= i <= n-1 to task 0 <= j <= n-1.
+
+    Returns:
+        tuple: Tuple (cost, assignment), where 
+        cost is the minimum possible cost and 
+        assignment is a list of length n, 
+        where assignment[i] is the task assigned to worker i.
+    """
+    # TODO 4: Implement this function. Use generate_all_permutations. 
+    return (0, [0])
 
 
 if __name__ == '__main__':
